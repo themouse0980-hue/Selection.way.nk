@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090512">
-<title>STUDY ORBIT 🐼 • Selection Way</title>
+<meta name="theme-color" content="#071326">
+<title>STUDY ORBIT 🐼 • Elite Studys</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
  font-family:system-ui,-apple-system,Arial,sans-serif;
- background:#090512;color:#f8fafc;
+ background:#071326;color:#f5f7ff;
  height:100vh;width:100vw;overflow:hidden;
  display:flex;flex-direction:column;
 }
 
-/* SPLASH */
+/* SPLASH SCREEN */
 .splash{
  position:fixed;inset:0;z-index:999;
- background:radial-gradient(circle at top,#241042,#090512 75%);
+ background:radial-gradient(circle at top,#133b7a,#050f21 75%);
  color:#f8fafc;
  display:flex;flex-direction:column;align-items:center;justify-content:center;
  text-align:center;padding:24px;gap:10px;
@@ -26,63 +26,54 @@ body{
 .splash.hide{opacity:0;pointer-events:none}
 .splash-logo{
  width:92px;height:92px;border-radius:50%;
- background:#160a29;color:#f5c65b;display:grid;place-items:center;
- font-size:42px;
- border:1px solid rgba(168,85,247,.45);
- box-shadow:0 0 24px rgba(139,92,246,.3);
+ background:#fff;color:#071326;display:grid;place-items:center;
+ font-size:42px;box-shadow:0 0 0 6px rgba(245,198,91,.35);
  margin-bottom:4px;
 }
 .splash h1{font-size:27px;color:#f5c65b;letter-spacing:1.5px}
-.splash p{font-size:13px;color:#d8b4fe}
+.splash p{font-size:13px;color:#cbd5e1}
 .platform-pill{
  margin-top:2px;
  padding:6px 16px;border-radius:10px;
- background:rgba(139,92,246,.18);
- border:1px solid rgba(168,85,247,.45);
- color:#f3e8ff;font-size:12px;font-weight:800;letter-spacing:1.2px;
+ background:rgba(245,198,91,.13);
+ border:1px solid rgba(245,198,91,.5);
+ color:#fde68a;font-size:12px;font-weight:800;letter-spacing:1.2px;
 }
 .bar-track{
  width:220px;height:5px;border-radius:99px;
- background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px;
+ background:rgba(255,255,255,.15);overflow:hidden;margin-top:6px;
 }
 .bar-fill{
  width:0;height:100%;
- background:linear-gradient(90deg,#8b5cf6,#f5c65b);
+ background:linear-gradient(90deg,#f5c65b,#38bdf8);
  transition:width 1s ease;
 }
 
 /* TOP BAR */
 .topbar{
  position:relative;z-index:20;
- background:linear-gradient(90deg,#120822 0%,#1a0b30 55%,#0e071a 100%);
- border-bottom:1px solid rgba(168,85,247,.25);
+ background:#071326;
+ border-bottom:1px solid rgba(255,255,255,.12);
  padding:11px 16px;
  display:flex;align-items:center;justify-content:space-between;gap:12px;
- box-shadow:0 4px 18px rgba(0,0,0,.45);
 }
 .brand-title{
- font-size:15.5px;font-weight:900;letter-spacing:1.6px;
- background:linear-gradient(90deg,#ffffff 0%,#f5c65b 100%);
- -webkit-background-clip:text;
- -webkit-text-fill-color:transparent;
- display:inline-flex;align-items:center;gap:7px;
+ font-size:15.5px;font-weight:900;letter-spacing:1.5px;
+ color:#f5c65b;display:inline-flex;align-items:center;gap:7px;
  text-decoration:none;white-space:nowrap;
 }
 .brand-title .panda{
- -webkit-text-fill-color:initial;
  font-size:18px;
 }
 .wa-pill{
- background:linear-gradient(135deg,#7c3aed,#16a34a);
- color:#ffffff;text-decoration:none;
+ background:#16a34a;color:#ffffff;text-decoration:none;
  padding:8px 14px;border-radius:999px;
  font-size:12.5px;font-weight:700;
- border:1px solid rgba(255,255,255,.16);
  display:inline-flex;align-items:center;gap:6px;
- box-shadow:0 4px 14px rgba(124,58,237,.35);
+ box-shadow:0 4px 12px rgba(22,163,74,.25);
  white-space:nowrap;flex-shrink:0;
 }
-.wa-pill:hover{filter:brightness(1.08)}
+.wa-pill:hover{background:#15803d}
 
 /* FRAME AREA */
 .frame-box{
@@ -90,7 +81,7 @@ body{
  flex:1;
  width:100%;
  overflow:hidden;
- background:#090512;
+ background:#071326;
 }
 iframe{
  width:100%;
@@ -98,6 +89,20 @@ iframe{
  transform:translateY(-56px);
  border:0;
  display:block;
+}
+.fallback-box{
+ position:absolute;inset:0;
+ display:none;
+ flex-direction:column;align-items:center;justify-content:center;
+ gap:12px;padding:24px;text-align:center;
+ background:#071326;color:#f5f7ff;
+}
+.fallback-box.show{display:flex}
+.fallback-box p{color:#aab8ce;font-size:14px;max-width:340px}
+.fallback-btn{
+ background:#f5c65b;color:#0b172a;text-decoration:none;
+ padding:10px 18px;border-radius:10px;
+ font-size:13px;font-weight:800;
 }
 </style>
 </head>
@@ -107,7 +112,7 @@ iframe{
  <div class="splash-logo">🐼</div>
  <h1>STUDY ORBIT</h1>
  <p>Learn • Practice • Grow</p>
- <div class="platform-pill">✦ SELECTION WAY ✦</div>
+ <div class="platform-pill">✦ ELITE STUDYS ✦</div>
  <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
 </div>
 
@@ -118,10 +123,16 @@ iframe{
 
 <section class="frame-box">
  <iframe
+  id="portalFrame"
   src="https://elitestudys.xyz/app/0adfba82-8677-493c-9ff4-0af92aa24b40"
-  title="Study Orbit • Selection Way"
+  title="Study Orbit • Elite Studys"
   allow="fullscreen; autoplay">
  </iframe>
+
+ <div class="fallback-box" id="fallbackBox">
+  <p>Ye page andar frame mein open nahi ho pa raha hai. Neeche button se seedha open karein:</p>
+  <a class="fallback-btn" href="https://elitestudys.xyz/app/0adfba82-8677-493c-9ff4-0af92aa24b40" target="_blank" rel="noopener">Open Elite Studys ↗</a>
+ </div>
 </section>
 
 <script>
@@ -132,6 +143,12 @@ window.addEventListener("load",()=>{
   s.classList.add("hide");
   setTimeout(()=>{s.style.display="none";},350);
  },1150);
+});
+
+const frame=document.getElementById("portalFrame");
+const fallback=document.getElementById("fallbackBox");
+frame.addEventListener("error",()=>{
+ fallback.classList.add("show");
 });
 </script>
 </body>
