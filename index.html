@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071326">
-<title>STUDY ORBIT 🐼 • Elite Studys</title>
+<meta name="theme-color" content="#090512">
+<title>STUDY ORBIT 🐼 • Selection Way</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{
  font-family:system-ui,-apple-system,Arial,sans-serif;
- background:#071326;color:#f5f7ff;
- min-height:100vh;
+ background:#090512;color:#f8fafc;
+ height:100vh;width:100vw;overflow:hidden;
  display:flex;flex-direction:column;
 }
 
-/* SPLASH SCREEN */
+/* SPLASH */
 .splash{
  position:fixed;inset:0;z-index:999;
- background:radial-gradient(circle at top,#133b7a,#050f21 75%);
+ background:radial-gradient(circle at top,#241042,#090512 75%);
  color:#f8fafc;
  display:flex;flex-direction:column;align-items:center;justify-content:center;
  text-align:center;padding:24px;gap:10px;
@@ -26,97 +26,78 @@ body{
 .splash.hide{opacity:0;pointer-events:none}
 .splash-logo{
  width:92px;height:92px;border-radius:50%;
- background:#fff;color:#071326;display:grid;place-items:center;
- font-size:42px;box-shadow:0 0 0 6px rgba(245,198,91,.35);
+ background:#160a29;color:#f5c65b;display:grid;place-items:center;
+ font-size:42px;
+ border:1px solid rgba(168,85,247,.45);
+ box-shadow:0 0 24px rgba(139,92,246,.3);
  margin-bottom:4px;
 }
 .splash h1{font-size:27px;color:#f5c65b;letter-spacing:1.5px}
-.splash p{font-size:13px;color:#cbd5e1}
+.splash p{font-size:13px;color:#d8b4fe}
 .platform-pill{
  margin-top:2px;
  padding:6px 16px;border-radius:10px;
- background:rgba(245,198,91,.13);
- border:1px solid rgba(245,198,91,.5);
- color:#fde68a;font-size:12px;font-weight:800;letter-spacing:1.2px;
+ background:rgba(139,92,246,.18);
+ border:1px solid rgba(168,85,247,.45);
+ color:#f3e8ff;font-size:12px;font-weight:800;letter-spacing:1.2px;
 }
 .bar-track{
  width:220px;height:5px;border-radius:99px;
- background:rgba(255,255,255,.15);overflow:hidden;margin-top:6px;
+ background:rgba(255,255,255,.12);overflow:hidden;margin-top:6px;
 }
 .bar-fill{
  width:0;height:100%;
- background:linear-gradient(90deg,#f5c65b,#38bdf8);
+ background:linear-gradient(90deg,#8b5cf6,#f5c65b);
  transition:width 1s ease;
 }
 
 /* TOP BAR */
 .topbar{
- background:#071326;
- border-bottom:1px solid rgba(255,255,255,.12);
+ position:relative;z-index:20;
+ background:linear-gradient(90deg,#120822 0%,#1a0b30 55%,#0e071a 100%);
+ border-bottom:1px solid rgba(168,85,247,.25);
  padding:11px 16px;
  display:flex;align-items:center;justify-content:space-between;gap:12px;
+ box-shadow:0 4px 18px rgba(0,0,0,.45);
 }
 .brand-title{
- font-size:15.5px;font-weight:900;letter-spacing:1.5px;
- color:#f5c65b;display:inline-flex;align-items:center;gap:7px;
+ font-size:15.5px;font-weight:900;letter-spacing:1.6px;
+ background:linear-gradient(90deg,#ffffff 0%,#f5c65b 100%);
+ -webkit-background-clip:text;
+ -webkit-text-fill-color:transparent;
+ display:inline-flex;align-items:center;gap:7px;
  text-decoration:none;white-space:nowrap;
 }
-.brand-title .panda{font-size:18px}
+.brand-title .panda{
+ -webkit-text-fill-color:initial;
+ font-size:18px;
+}
 .wa-pill{
- background:#16a34a;color:#ffffff;text-decoration:none;
+ background:linear-gradient(135deg,#7c3aed,#16a34a);
+ color:#ffffff;text-decoration:none;
  padding:8px 14px;border-radius:999px;
  font-size:12.5px;font-weight:700;
+ border:1px solid rgba(255,255,255,.16);
  display:inline-flex;align-items:center;gap:6px;
- box-shadow:0 4px 12px rgba(22,163,74,.25);
+ box-shadow:0 4px 14px rgba(124,58,237,.35);
  white-space:nowrap;flex-shrink:0;
 }
-.wa-pill:hover{background:#15803d}
+.wa-pill:hover{filter:brightness(1.08)}
 
-/* LAUNCH AREA */
-.launch-wrap{
+/* FRAME AREA */
+.frame-box{
+ position:relative;
  flex:1;
- display:flex;align-items:center;justify-content:center;
- padding:20px;
- background:radial-gradient(circle at 50% 20%,#112a52 0%,#071326 70%);
+ width:100%;
+ overflow:hidden;
+ background:#090512;
 }
-.launch-card{
- width:100%;max-width:420px;
- background:rgba(15,29,56,.88);
- border:1px solid rgba(245,198,91,.28);
- border-radius:20px;
- padding:26px 22px;
- text-align:center;
- box-shadow:0 18px 40px rgba(0,0,0,.45);
-}
-.launch-card .tag{
- display:inline-block;
- padding:5px 12px;border-radius:999px;
- background:rgba(245,198,91,.14);
- color:#fde68a;font-size:11px;font-weight:800;letter-spacing:1px;
- margin-bottom:12px;
-}
-.launch-card h2{
- font-size:21px;color:#ffffff;margin-bottom:8px;
-}
-.launch-card p{
- font-size:13.5px;color:#cbd5e1;line-height:1.5;
- margin-bottom:20px;
-}
-.btn-group{
- display:flex;flex-direction:column;gap:10px;
-}
-.primary-open{
- display:flex;align-items:center;justify-content:center;gap:8px;
- width:100%;padding:13px 18px;border-radius:12px;
- background:#f5c65b;color:#071326;
- text-decoration:none;font-size:14px;font-weight:900;
-}
-.secondary-wa{
- display:flex;align-items:center;justify-content:center;gap:8px;
- width:100%;padding:12px 18px;border-radius:12px;
- background:rgba(22,163,74,.16);color:#86efac;
- border:1px solid rgba(34,197,94,.4);
- text-decoration:none;font-size:13.5px;font-weight:800;
+iframe{
+ width:100%;
+ height:calc(100% + 58px);
+ transform:translateY(-58px);
+ border:0;
+ display:block;
 }
 </style>
 </head>
@@ -126,7 +107,7 @@ body{
  <div class="splash-logo">🐼</div>
  <h1>STUDY ORBIT</h1>
  <p>Learn • Practice • Grow</p>
- <div class="platform-pill">✦ ELITE STUDYS ✦</div>
+ <div class="platform-pill">✦ SELECTION WAY ✦</div>
  <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
 </div>
 
@@ -135,17 +116,13 @@ body{
  <a class="wa-pill" href="https://whatsapp.com/channel/0029VbDI1imKbYMSc9eV143w" target="_blank" rel="noopener">💬 Join Whatsapp ↗</a>
 </header>
 
-<main class="launch-wrap">
- <div class="launch-card">
-  <span class="tag">ELITE STUDYS PORTAL</span>
-  <h2>Batches &amp; Classes</h2>
-  <p>Ye portal security restriction ke kaaran andar frame mein nahi khulta. Neeche button se Elite Studys seedha open karein.</p>
-  <div class="btn-group">
-   <a class="primary-open" href="https://elitestudys.xyz/app/0adfba82-8677-493c-9ff4-0af92aa24b40" target="_blank" rel="noopener">Open Elite Studys ↗</a>
-   <a class="secondary-wa" href="https://whatsapp.com/channel/0029VbDI1imKbYMSc9eV143w" target="_blank" rel="noopener">💬 Join Study Orbit WhatsApp</a>
-  </div>
- </div>
-</main>
+<section class="frame-box">
+ <iframe
+  src="https://elitestudys.xyz/app/0adfba82-8677-493c-9ff4-0af92aa24b40"
+  title="Study Orbit • Selection Way"
+  allow="fullscreen; autoplay">
+ </iframe>
+</section>
 
 <script>
 window.addEventListener("load",()=>{
